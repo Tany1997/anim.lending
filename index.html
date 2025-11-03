@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Анимированный Лендинг</title>
+
+  <style>
+    /* ====== ОБЩИЙ СТИЛЬ ====== */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: #fff;
+      background: linear-gradient(270deg, #7f5eff, #4e9fff, #ff5ec9);
+      background-size: 600% 600%;
+      animation: gradient 10s ease infinite;
+      overflow-x: hidden;
+    }
+
+    @keyframes gradient {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    header {
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      background: rgba(0, 0, 0, 0.2);
+      backdrop-filter: blur(8px);
+      z-index: 10;
+    }
+
+    header h1 {
+      font-size: 1.5rem;
+      letter-spacing: 1px;
+    }
+
+    nav a {
+      color: white;
+      margin-left: 20px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav a:hover { color: #ffda79; }
+
+    /* ====== HERO СЕКЦИЯ ====== */
+    .hero {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+      padding: 0 20px;
+    }
+
+    .hero h2 {
+      font-size: 3rem;
+      animation: fadeInUp 1.2s ease forwards;
+      opacity: 0;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      margin-top: 20px;
+      max-width: 600px;
+      line-height: 1.6;
+      animation: fadeInUp 1.8s ease forwards;
+      opacity: 0;
+    }
+
+    .hero button {
+      margin-top: 40px;
+      padding: 14px 28px;
+      border: none;
+      border-radius: 30px;
+      background: white;
+      color: #333;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      animation: fadeInUp 2.4s ease forwards;
+      opacity: 0;
+    }
+
+    .hero button:hover {
+      background: #ffda79;
+      transform: scale(1.05);
+    }
+
+    @keyframes fadeInUp {
+      0% { transform: translateY(40px); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+
+    /* ====== СЕКЦИИ ====== */
+    section {
+      padding: 100px 20px;
+      text-align: center;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    section h3 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+    }
+
+    section p {
+      color: rgba(255,255,255,0.9);
+      font-size: 1.1rem;
+      line-height: 1.6;
+    }
+
+    .feature {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 15px;
+      padding: 30px;
+      width: 280px;
+      transition: all 0.3s ease;
+      transform: translateY(30px);
+      opacity: 0;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .card img {
+      width: 80px;
+      margin-bottom: 15px;
+    }
+
+    /* ====== АНИМАЦИЯ ПОЯВЛЕНИЯ ====== */
+    .show {
+      opacity: 1 !important;
+      transform: translateY(0) !important;
+      transition: all 1s ease;
+    }
+
+    /* ====== FOOTER ====== */
+    footer {
+      text-align: center;
+      padding: 40px 0;
+      background: rgba(0, 0, 0, 0.3);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>My Landing</h1>
+    <nav>
+      <a href="#about">О нас</a>
+      <a href="#features">Преимущества</a>
+      <a href="#contact">Контакты</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h2>Создай сайт своей мечты ✨</h2>
+    <p>Этот лендинг демонстрирует простые, но эффектные анимации, которые можно использовать на любых проектах.</p>
+    <button>Начать сейчас</button>
+  </section>
+
+  <section id="about">
+    <h3>О нас</h3>
+    <p>Мы создаем красивые и быстрые сайты с адаптивным дизайном и анимациями, которые оживляют контент и привлекают внимание пользователей.</p>
+  </section>
+
+  <section id="features">
+    <h3>Наши преимущества</h3>
+    <div class="feature">
+      <div class="card">
+        <img src="https://cdn-icons-png.flaticon.com/512/616/616408.png" alt="">
+        <h4>Современный дизайн</h4>
+        <p>Каждый сайт выглядит стильно и современно — без лишнего визуального шума.</p>
+      </div>
+      <div class="card">
+        <img src="https://cdn-icons-png.flaticon.com/512/3659/3659784.png" alt="">
+        <h4>Быстрая загрузка</h4>
+        <p>Мы используем чистый код и оптимизацию изображений для скорости.</p>
+      </div>
+      <div class="card">
+        <img src="https://cdn-icons-png.flaticon.com/512/1828/1828884.png" alt="">
+        <h4>Анимации</h4>
+        <p>Плавные переходы и визуальные эффекты создают ощущение динамики и лёгкости.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h3>Свяжитесь с нами</h3>
+    <p>Оставьте заявку и мы поможем вам создать сайт, который вдохновляет!</p>
+    <button>Отправить заявку</button>
+  </section>
+
+  <footer>
+    © 2025 My Landing. Все права защищены.
+  </footer>
+
+  <script>
+    // ====== Анимация появления при скролле ======
+    const cards = document.querySelectorAll('.card, section p, section h3');
+
+    function revealOnScroll() {
+      const triggerBottom = window.innerHeight * 0.85;
+      cards.forEach(el => {
+        const boxTop = el.getBoundingClientRect().top;
+        if (boxTop < triggerBottom) {
+          el.classList.add('show');
+        }
+      });
+    }
+
+    window.addEventListener('scroll', revealOnScroll);
+    revealOnScroll();
+  </script>
+
+</body>
+</html>
